@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbfdff;
+  --foreground: #142033;
+  --card: #ffffff;
+  --card-foreground: #142033;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #edf6ff;
+  --secondary-foreground: #0f766e;
+  --muted: #eef4f8;
+  --muted-foreground: #627083;
+  --accent: #dcf5f4;
+  --accent-foreground: #0f766e;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: #dbe7f0;
+  --input: #dbe7f0;
+  --ring: #2e9f6b;
+  --radius: 1.25rem;
+  --shadow-soft: 0 20px 70px rgba(38, 78, 118, 0.12);
+  --font-display: var(--font-playfair), "Cormorant Garamond", Georgia, serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 30rem),
+    linear-gradient(180deg, #fbfdff 0%, #f7fbfd 48%, #f3f8fb 100%);
+  color: var(--foreground);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.16);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.font-display-gradient {
+  background: linear-gradient(135deg, #0ea5e9, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.td-glow-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.td-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.1), transparent 44%),
+    radial-gradient(circle at bottom right, rgba(46, 159, 107, 0.1), transparent 44%);
+}
+
+.td-glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.td-blue-green-glow-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.td-blue-green-glow-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top left, rgba(30, 95, 175, 0.14), transparent 44%),
+    radial-gradient(circle at bottom right, rgba(46, 159, 107, 0.14), transparent 44%);
+}
+
+.td-blue-green-glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.td-blue-green-page {
+  border-radius: 2.5rem;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(30, 95, 175, 0.12), transparent 28rem),
+    radial-gradient(circle at 92% 12%, rgba(46, 159, 107, 0.13), transparent 28rem);
+}
+
+@media (max-width: 900px) {
+  .portal-dashboard,
+  .portal-upload-center {
+    width: 100%;
+    max-width: 390px;
+    overflow-x: hidden;
+  }
+
+  .portal-dashboard > *,
+  .portal-upload-center > * {
+    width: 100%;
+    max-width: 358px;
+  }
+
+  .portal-dashboard h1,
+  .portal-dashboard h2,
+  .portal-dashboard p,
+  .portal-upload-center h2,
+  .portal-upload-center p {
+    overflow-wrap: break-word;
+  }
+
+  .doctor-assignment-page {
+    width: 100%;
+    max-width: 390px;
+    overflow-x: hidden;
+  }
+
+  .doctor-assignment-page > * {
+    width: 100%;
+    max-width: 358px;
+  }
+}
