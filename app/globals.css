@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbfdff;
-  --foreground: #142033;
+  --background: #f7f4f0;
+  --foreground: #243c35;
   --card: #ffffff;
   --card-foreground: #142033;
-  --primary: #0f766e;
+  --primary: #2d6a4f;
   --primary-foreground: #ffffff;
   --secondary: #edf6ff;
   --secondary-foreground: #0f766e;
   --muted: #eef4f8;
-  --muted-foreground: #627083;
+  --muted-foreground: #6b7c6e;
   --accent: #dcf5f4;
   --accent-foreground: #0f766e;
   --destructive: #e11d48;
   --destructive-foreground: #ffffff;
   --border: #dbe7f0;
   --input: #dbe7f0;
-  --ring: #2e9f6b;
+  --ring: #2d6a4f;
   --radius: 1.25rem;
   --shadow-soft: 0 20px 70px rgba(38, 78, 118, 0.12);
-  --font-display: var(--font-playfair), "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-cormorant), "Canela", var(--font-playfair), Georgia, serif;
 }
 
 @theme inline {
@@ -58,8 +58,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 30rem),
-    linear-gradient(180deg, #fbfdff 0%, #f7fbfd 48%, #f3f8fb 100%);
+    radial-gradient(circle at top left, rgba(45, 106, 79, 0.08), transparent 30rem),
+    linear-gradient(180deg, #f7f4f0 0%, #fbfaf7 48%, #f3f6f1 100%);
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0;

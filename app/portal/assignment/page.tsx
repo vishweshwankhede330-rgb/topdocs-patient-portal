@@ -1,79 +1,136 @@
-import Image from "next/image";
-import { Building2 } from "lucide-react";
-import { NextStepCard } from "@/components/shared/next-step-card";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-const qualifications = ["MBBS", "MS", "DNB (Obs & Gyn)", "PDCC High-Risk Pregnancy", "F.MAS"];
+const consultationTypes = ["First consultation", "Second opinion", "Follow-up"];
 
-export default function DoctorAssignmentPage() {
+const inputClassName =
+  "min-h-[62px] w-full rounded-[18px] border border-[#D8ECFA] bg-white px-5 text-[17px] font-medium text-[#111827] shadow-[0_12px_34px_rgba(58,169,232,0.055)] outline-none transition placeholder:text-slate-400 focus:border-[#3AA9E8] focus:ring-4 focus:ring-[#3AA9E8]/10";
+
+const textareaClassName =
+  "min-h-[140px] w-full resize-y rounded-[18px] border border-[#D8ECFA] bg-white px-5 py-4 text-[17px] font-medium leading-8 text-[#111827] shadow-[0_12px_34px_rgba(58,169,232,0.055)] outline-none transition placeholder:text-slate-400 focus:border-[#3AA9E8] focus:ring-4 focus:ring-[#3AA9E8]/10";
+
+export default function CaseDetailsPage() {
   return (
-    <div className="doctor-assignment-page td-blue-green-page min-w-0 px-4 py-4 sm:px-0 sm:py-0">
-      <section className="td-blue-green-glow-card mx-auto max-w-5xl rounded-[1.85rem] p-5 sm:p-6 lg:p-7">
-        <div className="grid items-start gap-6 md:grid-cols-[13.75rem_minmax(0,1fr)] lg:grid-cols-[14.5rem_minmax(0,1fr)] lg:gap-9">
-          <div className="mx-auto w-full max-w-[14.5rem] md:mx-0">
-            <div className="overflow-hidden rounded-[1.15rem] border border-[rgba(15,118,110,0.10)] bg-slate-50 shadow-[0_14px_34px_rgba(15,118,110,0.12)]">
-              <Image
-                src="/Dr-kirti-sinha.jpg"
-                alt="Dr. Kirti Sinha"
-                width={720}
-                height={960}
-                priority
-                className="aspect-[5/8] h-auto w-full object-cover object-[center_18%]"
+    <div className="text-[#1F2937]">
+      <section className="mx-auto w-full max-w-[820px] lg:max-w-[1350px] xl:max-w-[1400px] 2xl:max-w-[1450px]">
+        <div className="rounded-[28px] border border-[#D8ECFA] bg-white/92 p-7 shadow-[0_22px_70px_rgba(58,169,232,0.09)] ring-1 ring-white/80 backdrop-blur-xl sm:p-10 lg:p-14 xl:p-16">
+          <div className="max-w-4xl">
+            <h1 className="font-[var(--font-display)] text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0F3D2E] sm:text-[2.8rem] lg:text-[3.35rem] xl:text-[3.55rem]">
+              Case Details
+            </h1>
+            <p className="mt-5 text-[16px] font-normal leading-[1.6] text-[#4F7460] sm:text-[18px] lg:text-[20px]">
+              Help the specialist understand your situation better.
+            </p>
+          </div>
+        </div>
+
+        <form className="mt-7 rounded-[28px] border border-[#D8ECFA] bg-white p-6 shadow-[0_18px_58px_rgba(58,169,232,0.075)] sm:p-8 lg:p-10">
+          <div className="space-y-8">
+            <fieldset>
+              <legend className="text-[16px] font-semibold text-[#111827]">Consultation type</legend>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                {consultationTypes.map((type, index) => (
+                  <label key={type} className="group cursor-pointer">
+                    <input
+                      type="radio"
+                      name="consultationType"
+                      defaultChecked={index === 0}
+                      className="peer sr-only"
+                    />
+                    <span
+                      className={cn(
+                        "flex min-h-[58px] items-center gap-3 rounded-[16px] border border-[#D8ECFA] bg-white px-5 text-[16px] font-semibold text-[#1F2937] shadow-[0_10px_28px_rgba(58,169,232,0.05)] transition duration-300",
+                        "group-hover:border-[#3AA9E8]/50 group-hover:bg-[#F1F8FE]",
+                        "peer-checked:border-[#3AA9E8] peer-checked:bg-[#EAF6FE] peer-checked:text-[#0F3D2E] peer-checked:ring-4 peer-checked:ring-[#3AA9E8]/10"
+                      )}
+                    >
+                      <span className="flex h-5 w-5 items-center justify-center rounded-full border border-current">
+                        <span className="h-2.5 w-2.5 rounded-full bg-current opacity-0 transition peer-checked:opacity-100" />
+                      </span>
+                      {type}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div>
+              <label htmlFor="diagnosis" className="text-[16px] font-semibold text-[#111827]">
+                Current diagnosis / reason for consultation
+              </label>
+              <input
+                id="diagnosis"
+                name="diagnosis"
+                type="text"
+                className={cn("mt-3", inputClassName)}
+                placeholder="e.g. Suspected coronary artery disease"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="caseDetails" className="text-[16px] font-semibold text-[#111827]">
+                Case details <span className="text-rose-500">*</span>
+              </label>
+              <textarea
+                id="caseDetails"
+                name="caseDetails"
+                required
+                className={cn("mt-3", textareaClassName, "min-h-[190px]")}
+                placeholder="Describe the case in detail - timeline, existing reports, treatments so far..."
+              />
+            </div>
+
+            <div>
+              <label htmlFor="previousOpinion" className="text-[16px] font-semibold text-[#111827]">
+                What did the first doctor say? <span className="font-medium text-[#5B8A72]">(optional)</span>
+              </label>
+              <textarea
+                id="previousOpinion"
+                name="previousOpinion"
+                className={cn("mt-3", textareaClassName)}
+                placeholder="Summarise the previous doctor's assessment or recommendation..."
+              />
+            </div>
+
+            <div>
+              <label htmlFor="questions" className="text-[16px] font-semibold text-[#111827]">
+                Specific doubts or questions <span className="font-medium text-[#5B8A72]">(optional)</span>
+              </label>
+              <textarea
+                id="questions"
+                name="questions"
+                className={cn("mt-3", textareaClassName)}
+                placeholder="List any specific questions you'd like the specialist to address..."
               />
             </div>
           </div>
 
-          <div className="flex min-w-0 max-w-[46rem] flex-col items-start justify-start pt-0.5 text-left">
-            <div className="w-full">
-              <p className="text-xs font-bold uppercase tracking-[0.17em] text-[#0F766E] sm:text-sm">
-                MEDICAL REVIEWER &middot; TOP DOCS
-              </p>
-              <h1 className="font-display mt-1.5 max-w-full break-words text-[1.82rem] text-slate-950 sm:text-[2.08rem]">
-                Dr. Kirti Sinha
-              </h1>
-              <p className="mt-2 max-w-full break-words text-lg font-semibold leading-snug text-[#0F766E] sm:text-[1.18rem]">
-                Specialist &ndash; Obstetrics &amp; Gynaecology
-              </p>
-
-              <div className="mt-2.5 flex min-w-0 items-center gap-2 text-[0.98rem] font-medium text-slate-500">
-                <Building2 className="h-4.5 w-4.5 shrink-0 text-slate-500" />
-                <span className="min-w-0 break-words">AIIMS Raipur</span>
-              </div>
-
-              <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-500">
-                <span>10+ Years Experience</span>
-                <span className="text-slate-300">/</span>
-                <span>120+ Consultations</span>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {qualifications.map((qualification) => (
-                  <span
-                    key={qualification}
-                    className="inline-flex h-8 items-center whitespace-nowrap rounded-full bg-[#EAF8F2] px-3.5 text-sm font-semibold text-[#0F766E] shadow-[inset_0_0_0_1px_rgba(15,118,110,0.05)]"
-                  >
-                    {qualification}
-                  </span>
-                ))}
-              </div>
-
-              <p className="mt-5 w-full break-words text-left text-[0.98rem] leading-[1.7] text-slate-500">
-                Dr. Kirti Sinha is an experienced Obstetrics and Gynaecology specialist. She focuses on women&apos;s
-                health, pregnancy care, reproductive health, and evidence-based medical guidance. She is committed to
-                providing compassionate and patient-centered care.
-              </p>
-            </div>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-14 rounded-2xl border-[#D8ECFA] px-7 text-[#1F4E79] hover:border-[#3AA9E8] hover:bg-[#F1F8FE]"
+            >
+              <Link href="/portal">
+                <ArrowLeft className="h-4 w-4" />
+                Back
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              className="h-14 rounded-2xl bg-[linear-gradient(135deg,#3AA9E8,#2F80ED)] px-8 text-white shadow-[0_18px_44px_rgba(58,169,232,0.24)] hover:shadow-[0_24px_60px_rgba(58,169,232,0.3)]"
+            >
+              <Link href="/portal/medical-reports">
+                Save &amp; Continue
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto mt-4 max-w-5xl">
-        <NextStepCard
-          href="/portal/slots"
-          title="Slot Selection"
-          description="Review your assigned specialist and continue to choose a consultation slot."
-          actionLabel="Continue"
-          glow="blueGreen"
-        />
+        </form>
       </section>
     </div>
   );

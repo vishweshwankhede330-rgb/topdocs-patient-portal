@@ -2,76 +2,59 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ProgressTracker } from "@/components/layout/progress-tracker";
-import { TopDocsBrand } from "@/components/layout/top-docs-brand";
 
-const navItems = [
-  { href: "/portal", label: "Dashboard", icon: Home }
+const previousStepByPath = [
+  { match: "/portal/prescription", href: "/portal/consultation" },
+  { match: "/portal/consultation", href: "/portal/payment" },
+  { match: "/portal/medical-reports", href: "/portal/payment" },
+  { match: "/portal/payment", href: "/portal/slots" },
+  { match: "/portal/slots", href: "/portal/doctor-profile" },
+  { match: "/portal/slot-selection", href: "/portal/doctor-profile" },
+  { match: "/portal/doctor-profile", href: "/portal/medical-reports" },
+  { match: "/portal/assignment", href: "/portal" }
 ];
+
+function getPreviousStepHref(pathname: string) {
+  return previousStepByPath.find((item) => pathname.startsWith(item.match))?.href;
+}
 
 export function PortalShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isDashboard = pathname === "/portal";
+  const previousHref = getPreviousStepHref(pathname);
+  const showShellBack =
+    !pathname.startsWith("/portal/assignment") &&
+    !pathname.startsWith("/portal/medical-reports") &&
+    !pathname.startsWith("/portal/doctor-profile") &&
+    !pathname.startsWith("/portal/payment") &&
+    !pathname.startsWith("/portal/consultation") &&
+    !pathname.startsWith("/portal/slots") &&
+    !pathname.startsWith("/portal/slot-selection");
 
   return (
-    <div className={cn("min-h-screen", isDashboard && "bg-[linear-gradient(180deg,#F4F9FF_0%,#F7FCFA_100%)]")}>
-      <header className="sticky top-0 z-40 border-b bg-white/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <TopDocsBrand />
-          <nav className="hidden items-center gap-2 md:flex">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "inline-flex h-10 items-center gap-2 rounded-2xl px-4 text-sm font-semibold transition",
-                    isActive ? "bg-[#EAF8F2] text-[#0F766E]" : "text-slate-500 hover:bg-slate-100 hover:text-slate-950"
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      </header>
+    <div className={cn("min-h-screen bg-[#FAFBF8]", isDashboard && "bg-[#FAFBF8]")}>
+      <div className="flex min-h-screen flex-col md:flex-row">
+        <ProgressTracker pathname={pathname} />
 
-      <main className="mx-auto max-w-7xl px-0 py-6 sm:px-6 lg:px-8 lg:py-9">
-        <div className="mx-auto max-w-6xl px-4 sm:px-0">
-          <ProgressTracker pathname={pathname} />
-        </div>
-        <div className="mt-6 min-w-0 pb-24 lg:pb-8">{children}</div>
-      </main>
+        <main className="min-w-0 flex-1 px-5 py-8 sm:px-8 md:px-7 md:py-10 lg:px-7 lg:py-12 xl:px-8 2xl:px-10">
+          <div className={cn("min-w-0", !isDashboard && "pb-8")}>{children}</div>
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-white/92 px-4 py-3 backdrop-blur-xl md:hidden">
-        <div className="mx-auto grid max-w-sm grid-cols-1 gap-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
+          {!isDashboard && previousHref && showShellBack ? (
+            <div className="mx-auto mt-5 max-w-5xl">
               <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex h-12 items-center justify-center gap-2 rounded-2xl text-sm font-semibold",
-                  isActive
-                    ? "bg-[linear-gradient(135deg,#0F766E,#2E9F6B)] text-white shadow-lg shadow-emerald-500/20"
-                    : "bg-slate-100 text-slate-600"
-                )}
+                href={previousHref}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#BFDBFE] bg-[#EFF6FF] px-4 text-[15px] font-semibold text-[#0369A1] transition duration-300 hover:-translate-x-1 hover:bg-[#E0F2FE]"
               >
-                <Icon className="h-4 w-4" />
-                {item.label}
+                <ArrowLeft className="h-4 w-4" />
+                Back
               </Link>
-            );
-          })}
-        </div>
-      </nav>
+            </div>
+          ) : null}
+        </main>
+      </div>
     </div>
   );
 }

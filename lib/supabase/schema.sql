@@ -40,6 +40,27 @@ create table if not exists patient_reports (
 create index if not exists patient_reports_patient_id_idx on patient_reports(patient_id);
 create index if not exists patient_reports_consultation_id_idx on patient_reports(consultation_id);
 
+create table if not exists zoom_meetings (
+  id uuid primary key default gen_random_uuid(),
+  consultation_id uuid references consultations(id) on delete cascade,
+  patient_id uuid references patients(id) on delete cascade,
+  doctor_id text not null,
+  meeting_id text not null,
+  join_url text not null,
+  start_url text not null,
+  password text,
+  scheduled_time timestamptz not null,
+  selected_date_label text,
+  selected_time_label text,
+  status text not null default 'scheduled',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists zoom_meetings_consultation_id_idx on zoom_meetings(consultation_id);
+create index if not exists zoom_meetings_patient_id_idx on zoom_meetings(patient_id);
+create index if not exists zoom_meetings_meeting_id_idx on zoom_meetings(meeting_id);
+
 insert into storage.buckets (id, name, public)
 values ('patient-reports', 'patient-reports', false)
 on conflict (id) do nothing;

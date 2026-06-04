@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { CheckCircle2, CloudUpload, FileText, LockKeyhole, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Trash2, Upload } from "lucide-react";
 import { type FileRejection, useDropzone } from "react-dropzone";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -15,12 +15,15 @@ import type { LocalReport } from "@/types/report";
 
 const maxMedicalReportSize = 10 * 1024 * 1024;
 
+const inputClassName =
+  "min-h-[62px] w-full rounded-[18px] border border-[#D8ECFA] bg-white px-5 text-[17px] font-medium text-[#111827] shadow-[0_12px_34px_rgba(58,169,232,0.055)] outline-none transition placeholder:text-slate-400 focus:border-[#3AA9E8] focus:ring-4 focus:ring-[#3AA9E8]/10";
+
+const textareaClassName =
+  "min-h-[130px] w-full resize-y rounded-[18px] border border-[#D8ECFA] bg-white px-5 py-4 text-[17px] font-medium leading-8 text-[#111827] shadow-[0_12px_34px_rgba(58,169,232,0.055)] outline-none transition placeholder:text-slate-400 focus:border-[#3AA9E8] focus:ring-4 focus:ring-[#3AA9E8]/10";
+
 export function MedicalReportsClient() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const selectedDate = searchParams.get("date") ?? "Mon, 1 Jun";
-  const selectedTime = searchParams.get("time") ?? "9:00 AM";
-  const consultationHref = `/portal/consultation?date=${encodeURIComponent(selectedDate)}&time=${encodeURIComponent(selectedTime)}`;
+  const nextHref = "/portal/doctor-profile";
   const { reports, handleFiles, removeReport } = useReportUpload({
     maxFileSize: maxMedicalReportSize,
     maxFileSizeLabel: "10 MB"
@@ -47,96 +50,137 @@ export function MedicalReportsClient() {
     onDropRejected: handleRejectedFiles
   });
 
+  function handleContinue() {
+    router.push(nextHref);
+  }
+
   return (
-    <div className="portal-medical-reports-page td-blue-green-page min-w-0 px-4 py-4 sm:px-0 sm:py-0">
-      <section className="mx-auto max-w-5xl">
-        <div className="inline-flex rounded-full border border-[#0F766E]/10 bg-[#EAF8F2] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">
-          Medical Reports
-        </div>
-        <h1 className="font-display mt-4 text-[1.85rem] text-slate-950 sm:text-[2.35rem]">
-          Medical Reports
-        </h1>
-        <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
-          Optional, but helpful for your consultation.
-        </p>
-        <p className="mt-2 max-w-3xl text-base leading-7 text-muted-foreground">
-          Sharing previous reports, prescriptions, lab results, or scans can help your doctor better understand your
-          case before the consultation.
-        </p>
-      </section>
-
-      <section className="td-blue-green-glow-card mx-auto mt-5 max-w-5xl rounded-[1.85rem] p-5 sm:p-6">
-        <div
-          {...getRootProps()}
-          className={cn(
-            "flex min-h-[17rem] flex-col items-center justify-center rounded-[1.65rem] border border-dashed p-6 text-center transition duration-300",
-            isDragActive
-              ? "border-[#0F766E]/45 bg-white/72 shadow-[inset_0_0_0_1px_rgba(15,118,110,0.14)]"
-              : "border-white/70 bg-white/58 shadow-[inset_0_1px_0_rgba(255,255,255,0.82)]"
-          )}
-        >
-          <input {...getInputProps()} />
-          <div className="flex h-14 w-14 items-center justify-center rounded-[1.25rem] bg-white text-[#0F766E] shadow-xl shadow-emerald-500/15">
-            <CloudUpload className="h-7 w-7" />
-          </div>
-          <p className="mt-4 text-sm font-semibold text-[#0F766E]">Optional medical documents</p>
-          <h2 className="font-display mt-2 text-balance text-2xl text-slate-950 sm:text-3xl">
-            {isDragActive ? "Drop your medical reports here" : "Drag & Drop Medical Reports"}
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
-            Or browse files from your device. Supported formats: PDF, JPG, PNG.
-          </p>
-          <Button type="button" onClick={open} size="lg" className="mt-5">
-            Browse Files
-          </Button>
-          <div className="mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold text-slate-500">
-            <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">PDF</span>
-            <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">JPG</span>
-            <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">PNG</span>
-            <span className="rounded-full bg-white px-3 py-1.5 shadow-sm">10 MB per file</span>
+    <div className="text-[#1F2937]">
+      <section className="mx-auto w-full max-w-[820px] lg:max-w-[1350px] xl:max-w-[1400px] 2xl:max-w-[1450px]">
+        <div className="rounded-[28px] border border-[#D8ECFA] bg-white/92 p-7 shadow-[0_22px_70px_rgba(58,169,232,0.09)] ring-1 ring-white/80 backdrop-blur-xl sm:p-10 lg:p-14 xl:p-16">
+          <div className="max-w-4xl">
+            <h1 className="font-[var(--font-display)] text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0F3D2E] sm:text-[2.8rem] lg:text-[3.35rem] xl:text-[3.55rem]">
+              Reports &amp; Symptoms
+            </h1>
+            <p className="mt-5 text-[16px] font-normal leading-[1.6] text-[#4F7460] sm:text-[18px] lg:text-[20px]">
+              Upload your medical records and provide additional symptom details.
+            </p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-[1.25rem] border border-[#0F766E]/10 bg-white/72 p-4">
-          <p className="text-sm font-semibold text-slate-950">Uploading reports is optional.</p>
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            You can continue without uploading any documents.
-          </p>
-        </div>
-
-        {reports.length ? (
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            {reports.map((report) => (
-              <MedicalReportFile key={report.id} report={report} onRemove={() => removeReport(report)} />
-            ))}
-          </div>
-        ) : null}
-
-        <div className="mt-5 flex items-start gap-3 rounded-[1.25rem] bg-[#F3F9FF] p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0F766E] shadow-sm">
-            <LockKeyhole className="h-4.5 w-4.5" />
-          </div>
-          <p className="text-sm font-medium leading-6 text-slate-600">
-            Your documents are securely shared only with the assigned medical team and doctor.
-          </p>
-        </div>
-      </section>
-
-      <section className="td-blue-green-glow-card mx-auto mt-5 max-w-5xl rounded-[1.5rem] p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <Button asChild variant="outline" size="lg" className="sm:min-w-40">
-            <Link href={consultationHref}>Skip for Now</Link>
-          </Button>
-          <Button
-            type="button"
-            size="lg"
-            className="sm:min-w-40"
-            disabled={isUploading}
-            onClick={() => router.push(consultationHref)}
+        <section className="mt-7 rounded-[28px] border border-[#D8ECFA] bg-white p-6 shadow-[0_18px_58px_rgba(58,169,232,0.075)] sm:p-8 lg:p-10">
+          <div
+            {...getRootProps()}
+            className={cn(
+              "flex min-h-[22rem] flex-col items-center justify-center rounded-[24px] border border-dashed p-7 text-center transition duration-300 sm:p-10",
+              isDragActive
+                ? "border-[#3AA9E8] bg-[#F1F8FE] shadow-[inset_0_0_0_1px_rgba(58,169,232,0.16)]"
+                : "border-[#C9D3CF] bg-white"
+            )}
           >
-            {isUploading ? "Uploading" : "Continue"}
-          </Button>
-        </div>
+            <input {...getInputProps()} />
+            <div className="flex h-16 w-16 items-center justify-center rounded-[18px] bg-[#F1F8FE] text-[#1F4E79] shadow-[0_12px_30px_rgba(58,169,232,0.12)]">
+              <Upload className="h-7 w-7" />
+            </div>
+            <p className="mt-7 max-w-lg text-[18px] font-medium leading-8 text-[#4F7460] lg:text-[19px]">
+              Upload reports, scans, lab results, prescriptions or discharge summaries
+            </p>
+            <Button
+              type="button"
+              size="lg"
+              onClick={open}
+              className="mt-5 h-14 rounded-2xl bg-[linear-gradient(135deg,#3AA9E8,#2F80ED)] px-8 text-white shadow-[0_18px_44px_rgba(58,169,232,0.24)] hover:shadow-[0_24px_60px_rgba(58,169,232,0.3)]"
+            >
+              Choose Files
+            </Button>
+            <p className="mt-5 text-[15px] font-medium leading-7 text-[#4F7460]">
+              Max 10 MB per file. PDF, JPEG, PNG, DOC accepted.
+            </p>
+          </div>
+
+          {reports.length ? (
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
+              {reports.map((report) => (
+                <MedicalReportFile key={report.id} report={report} onRemove={() => removeReport(report)} />
+              ))}
+            </div>
+          ) : null}
+        </section>
+
+        <form className="mt-7 rounded-[28px] border border-[#D8ECFA] bg-white p-6 shadow-[0_18px_58px_rgba(58,169,232,0.075)] sm:p-8 lg:p-10">
+          <div className="space-y-8">
+            <div>
+              <label htmlFor="symptoms" className="text-[16px] font-semibold text-[#111827]">
+                Symptoms <span className="font-medium text-[#5B8A72]">(pre-filled from your enquiry)</span>
+              </label>
+              <textarea id="symptoms" name="symptoms" defaultValue="pain in joints" className={cn("mt-3", textareaClassName)} />
+            </div>
+
+            <div className="grid gap-6 lg:grid-cols-2">
+              <div>
+                <label htmlFor="duration" className="text-[16px] font-semibold text-[#111827]">
+                  Duration of symptoms
+                </label>
+                <input
+                  id="duration"
+                  name="duration"
+                  type="text"
+                  className={cn("mt-3", inputClassName)}
+                  placeholder="e.g. 3 weeks, 6 months"
+                />
+              </div>
+              <div>
+                <label htmlFor="medicines" className="text-[16px] font-semibold text-[#111827]">
+                  Current medicines
+                </label>
+                <input
+                  id="medicines"
+                  name="medicines"
+                  type="text"
+                  className={cn("mt-3", inputClassName)}
+                  placeholder="e.g. Aspirin 75mg, Metformin 500mg"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="allergies" className="text-[16px] font-semibold text-[#111827]">
+                Known allergies
+              </label>
+              <input
+                id="allergies"
+                name="allergies"
+                type="text"
+                className={cn("mt-3", inputClassName)}
+                placeholder="e.g. Penicillin, NSAIDs"
+              />
+            </div>
+          </div>
+
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-14 rounded-2xl border-[#D8ECFA] px-7 text-[#1F4E79] hover:border-[#3AA9E8] hover:bg-[#F1F8FE]"
+            >
+              <Link href="/portal/assignment">
+                <ArrowLeft className="h-4 w-4" />
+                Back
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              size="lg"
+              className="h-14 rounded-2xl bg-[linear-gradient(135deg,#3AA9E8,#2F80ED)] px-8 text-white shadow-[0_18px_44px_rgba(58,169,232,0.24)] hover:shadow-[0_24px_60px_rgba(58,169,232,0.3)]"
+              disabled={isUploading}
+              onClick={handleContinue}
+            >
+              {isUploading ? "Uploading" : "Continue"}
+              {!isUploading ? <ArrowRight className="h-4 w-4" /> : null}
+            </Button>
+          </div>
+        </form>
       </section>
     </div>
   );
@@ -146,14 +190,14 @@ function MedicalReportFile({ report, onRemove }: { report: LocalReport; onRemove
   const isUploaded = report.status === "uploaded";
 
   return (
-    <div className="rounded-[1.25rem] border border-[rgba(15,23,42,0.06)] bg-white p-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+    <div className="rounded-[18px] border border-[#D8ECFA] bg-white p-4 shadow-[0_10px_30px_rgba(58,169,232,0.055)]">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-[#EAF8F2] text-[#0F766E]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem] bg-[#F1F8FE] text-[#1F4E79]">
           {isUploaded ? <CheckCircle2 className="h-5 w-5" /> : <FileText className="h-5 w-5" />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-slate-950">{report.name}</p>
-          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
+          <p className="truncate text-[16px] font-semibold text-slate-950">{report.name}</p>
+          <div className="mt-1 flex flex-wrap items-center gap-2 text-[13px] font-semibold text-slate-500">
             <span>{formatFileSize(report.size)}</span>
             <span className={cn(isUploaded ? "text-[#0F766E]" : "text-slate-500")}>
               {isUploaded ? "Uploaded successfully" : report.status === "failed" ? "Upload failed" : "Uploading"}

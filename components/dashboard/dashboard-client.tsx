@@ -1,32 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { LoadingState } from "@/components/shared/loading-state";
-import { NextStepCard } from "@/components/shared/next-step-card";
 import { usePortalOverview } from "@/hooks/use-portal-overview";
-import { cn } from "@/lib/utils";
 
-const trustCards = [
-  {
-    title: "Specialist-Led Care",
-    description: "Every consultation is carefully reviewed and matched with the most suitable specialist.",
-    className: "bg-[#EEF6F2]"
-  },
-  {
-    title: "Top Medical Specialists",
-    description: "Doctors trained at leading medical institutions across India.",
-    className: "bg-[#F2F7F4]"
-  },
-  {
-    title: "Private & Secure",
-    description: "Your medical information remains confidential and protected.",
-    className: "bg-[#EEF5F7]"
-  },
-  {
-    title: "Free Follow-Up Consultation",
-    description: "Additional follow-up support to ensure continuity of care.",
-    className: "bg-[#F3F8F6]"
-  }
+const patientInfo = [
+  { label: "Name", value: "Vishwesh Wankhede" },
+  { label: "Email", value: "vishweshwankhede330@gmail.com" },
+  { label: "Phone", value: "8080060336" },
+  { label: "Specialty", value: "Orthopaedics" }
 ];
 
 export function DashboardClient() {
@@ -36,89 +19,48 @@ export function DashboardClient() {
     return <LoadingState />;
   }
 
-  const firstName = data.patient.fullName.split(" ")[0];
-
   return (
-    <div className="portal-dashboard min-w-0 rounded-[2.5rem] bg-[radial-gradient(circle_at_10%_2%,rgba(15,118,110,0.12),transparent_28rem),radial-gradient(circle_at_90%_8%,rgba(46,159,107,0.13),transparent_28rem),linear-gradient(180deg,#F4F9FF_0%,#F7FCFA_100%)] px-4 py-4 sm:px-0 sm:py-0">
-      <section className="mx-auto max-w-6xl">
-        <div className="overflow-hidden rounded-[2.35rem] border border-white/70 bg-white/82 shadow-[0_24px_70px_rgba(15,23,42,0.07)] ring-1 ring-white/70 backdrop-blur-[20px]">
-          <div className="relative px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(15,118,110,0.13),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(46,159,107,0.15),transparent_42%)]" />
-            <div className="relative grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,34%)]">
-              <div className="min-w-0">
-                <p className="inline-flex rounded-full border border-[#D9EFE5] bg-[#F3FBF7] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-[#2D8C67]">
-                  Consultation request received
-                </p>
-                <h1 className="font-display mt-5 text-balance text-[2.4rem] text-[#0F172A] sm:text-[3.9rem]">
-                  Welcome, <span className="text-[#0EA5E9]">{firstName}</span>
-                </h1>
-                <p className="mt-5 max-w-3xl text-lg font-normal leading-[1.8] text-[#475569]">
-                  Your consultation request has been successfully received.
-                </p>
-                <p className="mt-2 max-w-3xl text-lg font-normal leading-[1.8] text-[#475569]">
-                  Our medical team will guide you through every step of your consultation journey.
-                </p>
-              </div>
-
-              <div className="rounded-[1.65rem] border border-white/70 bg-white/62 p-5 shadow-[0_18px_48px_rgba(15,23,42,0.07)] ring-1 ring-white/70 backdrop-blur-[20px]">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0F766E]">Current Status</p>
-                <p className="mt-4 text-2xl font-bold leading-tight text-[#0F172A]">
-                  Consultation Request Received
-                </p>
-                <p className="mt-2 text-sm leading-6 text-[#475569]">
-                  Your case is currently under review by the Top Docs medical team.
-                </p>
-                <NextStepCard
-                  href="/portal/assignment"
-                  title="Specialist Assignment"
-                  actionLabel="Continue"
-                  className="mt-5 bg-[#EAF8F2]/80"
-                />
-              </div>
-            </div>
+    <div className="text-[#1F2937]">
+      <section className="mx-auto w-full max-w-[820px] lg:max-w-[1350px] xl:max-w-[1400px] 2xl:max-w-[1450px]">
+        <div className="rounded-[28px] border border-[#D8ECFA] bg-white/92 p-7 shadow-[0_22px_70px_rgba(58,169,232,0.09)] ring-1 ring-white/80 backdrop-blur-xl sm:p-10 lg:p-14 xl:p-16">
+          <div className="inline-flex rounded-full border border-[#B9E0F8] bg-[#E0F2FE] px-4 py-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0369A1]">
+            Orthopaedics
           </div>
+
+          <h1 className="mt-7 font-[var(--font-display)] text-[2.25rem] font-semibold leading-[1.02] tracking-[-0.04em] text-[#0F3D2E] sm:text-[2.8rem] lg:text-[3.35rem] xl:text-[3.55rem]">
+            Welcome, Vishwesh
+          </h1>
+
+          <p className="mt-7 max-w-4xl text-[16px] font-normal leading-[1.6] text-[#4F7460] sm:text-[18px] lg:text-[20px]">
+            Your consultation request has been received. Follow the steps on the left to complete your patient journey.
+          </p>
         </div>
 
-        <SectionDivider />
+        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:gap-7">
+          {patientInfo.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-[18px] border border-[#D8ECFA] bg-white p-6 shadow-[0_16px_46px_rgba(58,169,232,0.065)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_58px_rgba(58,169,232,0.09)] lg:p-7"
+            >
+              <p className="text-[14px] font-semibold uppercase tracking-[0.13em] text-[#0369A1]">{item.label}</p>
+              <p className="mt-3 truncate text-[18px] font-semibold text-[#111827] lg:text-[20px]">{item.value}</p>
+            </div>
+          ))}
+        </div>
 
-        <section>
-          <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#0F766E]">Why Patients Trust Top Docs</p>
-            <h2 className="font-display mt-3 text-2xl text-[#0F172A] sm:text-3xl">
-              Care that feels personally managed
-            </h2>
-          </div>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {trustCards.map((card, index) => (
-              <motion.article
-                key={card.title}
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.3, ease: "easeOut" }}
-                className={cn(
-                  "flex h-full min-h-[22rem] flex-col rounded-[2rem] border border-[rgba(15,23,42,0.05)] p-7 shadow-[0_18px_55px_rgba(15,23,42,0.045)] transition duration-300 ease-out hover:shadow-[0_28px_70px_rgba(15,23,42,0.075)]",
-                  card.className
-                )}
-              >
-                <p className="font-display text-[4.1rem] font-semibold leading-[0.9] tracking-[-0.06em] text-[#1E352F] sm:text-[4.85rem]">
-                  {String(index + 1).padStart(2, "0")}.
-                </p>
-                <div className="mt-auto pt-10">
-                  <h3 className="font-display text-[1.85rem] font-semibold leading-[1.02] tracking-[-0.045em] text-[#0D2433] sm:text-[2.05rem]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-6 text-[1.05rem] font-normal leading-8 tracking-[-0.01em] text-[#425466]">
-                    {card.description}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
+        <div className="mt-8 rounded-[22px] border border-[#D8ECFA] border-l-4 border-l-[#3AA9E8] bg-white p-6 shadow-[0_16px_46px_rgba(58,169,232,0.065)] lg:p-7">
+          <p className="text-[14px] font-semibold uppercase tracking-[0.13em] text-[#0369A1]">Initial Symptoms</p>
+          <p className="mt-3 text-[18px] font-medium leading-8 text-[#1F2937] lg:text-[20px]">{data.patient.symptoms}</p>
+        </div>
+
+        <Link
+          href="/portal/assignment"
+          className="mt-9 inline-flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[linear-gradient(135deg,#3AA9E8,#2F80ED)] px-7 text-base font-semibold text-white shadow-[0_18px_44px_rgba(58,169,232,0.24)] transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_24px_60px_rgba(58,169,232,0.3)] sm:w-auto sm:min-w-[21rem] lg:h-[58px]"
+        >
+          Continue to Case Details
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </section>
     </div>
   );
-}
-
-function SectionDivider() {
-  return <div className="my-8 h-px w-full bg-[linear-gradient(90deg,transparent,#0F766E,#2E9F6B,transparent)] opacity-35" />;
 }

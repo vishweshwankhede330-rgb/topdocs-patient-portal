@@ -3,6 +3,7 @@ import type { Consultation, Patient, ProgressStep } from "@/types/patient";
 export const mockPatient: Patient = {
   id: "3dfe5a36-92b7-44bf-87ca-e0717d1d0001",
   fullName: "Aarav Mehta",
+  email: "aarav.mehta@email.com",
   mobileNumber: "+91 98765 43210",
   age: 42,
   gender: "Male",

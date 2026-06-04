@@ -10,6 +10,7 @@ export type ConsultationStep =
 export type Patient = {
   id: string;
   fullName: string;
+  email?: string;
   mobileNumber: string;
   age: number;
   gender: string;
